@@ -1,0 +1,300 @@
+/* ---- Simulador ---- */
+.tbar {
+  height: 6px;
+  border-radius: 6px;
+  background: var(--surface-2);
+  overflow: hidden;
+  margin-top: -6px;
+}
+.tbar i {
+  display: block;
+  height: 100%;
+  background: var(--accent);
+  transform-origin: left;
+  transition: transform 0.25s linear;
+}
+#mxTimer.late {
+  color: var(--bad);
+  animation: pop 0.5s infinite;
+}
+.opts.one {
+  grid-template-columns: 1fr;
+}
+.opt.sans {
+  font-family: var(--f-body);
+  font-weight: 700;
+  font-size: 16px;
+}
+.opt.picked {
+  border-color: var(--accent);
+  background: var(--accent-soft);
+  animation: bounce 0.3s;
+}
+.chat {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+.bub {
+  max-width: 88%;
+  padding: 10px 14px;
+  border-radius: 16px;
+  font-size: 17px;
+  line-height: 1.45;
+  background: var(--surface-2);
+  align-self: flex-start;
+  border-bottom-left-radius: 4px;
+  animation: slideup 0.35s both;
+}
+.bub.b {
+  align-self: flex-end;
+  background: var(--accent-soft);
+  border-bottom-left-radius: 16px;
+  border-bottom-right-radius: 4px;
+  animation-delay: 0.12s;
+}
+.bub .who {
+  display: block;
+  font-size: 11px;
+  font-weight: 700;
+  color: var(--muted);
+  letter-spacing: 0.06em;
+}
+.player {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  padding: 14px;
+  border-radius: 16px;
+  background: var(--surface-2);
+}
+.playbtn {
+  width: 56px;
+  height: 56px;
+  border-radius: 50%;
+  background: var(--accent);
+  color: var(--accent-ink);
+  font-size: 22px;
+  display: grid;
+  place-items: center;
+  flex: none;
+  transition: transform 0.15s;
+}
+.playbtn:hover:not([disabled]) {
+  transform: scale(1.06);
+}
+.playbtn[disabled] {
+  opacity: 0.45;
+  cursor: default;
+}
+.player.playing .playbtn {
+  opacity: 1;
+  animation: pulse 1.2s infinite;
+}
+@keyframes pulse {
+  0% {
+    box-shadow: 0 0 0 0 color-mix(in srgb, var(--accent) 45%, transparent);
+  }
+  100% {
+    box-shadow: 0 0 0 16px transparent;
+  }
+}
+.eq {
+  display: flex;
+  align-items: flex-end;
+  gap: 3px;
+  height: 28px;
+  flex: none;
+}
+.eq i {
+  width: 4px;
+  height: 6px;
+  border-radius: 2px;
+  background: var(--accent);
+  opacity: 0.5;
+}
+.player.playing .eq i {
+  opacity: 1;
+  animation: eqb 0.9s ease-in-out infinite;
+}
+.eq i:nth-child(2) {
+  animation-delay: 0.1s;
+}
+.eq i:nth-child(3) {
+  animation-delay: 0.25s;
+}
+.eq i:nth-child(4) {
+  animation-delay: 0.05s;
+}
+.eq i:nth-child(5) {
+  animation-delay: 0.3s;
+}
+.eq i:nth-child(6) {
+  animation-delay: 0.15s;
+}
+.eq i:nth-child(7) {
+  animation-delay: 0.2s;
+}
+@keyframes eqb {
+  0%,
+  100% {
+    height: 6px;
+  }
+  50% {
+    height: 26px;
+  }
+}
+.pinfo {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  min-width: 0;
+}
+.lq {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  margin-top: 6px;
+}
+.transcript summary {
+  cursor: pointer;
+  font-weight: 700;
+}
+.transcript .chat {
+  margin-top: 10px;
+}
+.sec-intro {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  align-items: flex-start;
+}
+.secnum {
+  font-family: var(--f-display);
+  font-weight: 800;
+  font-size: 72px;
+  line-height: 1;
+  color: var(--accent);
+  animation: lvlpop 0.7s cubic-bezier(0.3, 1.6, 0.5, 1) both 0.1s;
+}
+.secsteps {
+  display: flex;
+  gap: 6px;
+  flex-wrap: wrap;
+}
+.secsteps span {
+  font-size: 12px;
+  font-weight: 700;
+  padding: 4px 10px;
+  border-radius: 999px;
+  background: var(--surface-2);
+  color: var(--muted);
+}
+.secsteps .done {
+  background: color-mix(in srgb, var(--good) 18%, var(--surface));
+  color: var(--good);
+}
+.secsteps .now {
+  background: var(--accent);
+  color: var(--accent-ink);
+}
+.examtbl {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+.erow {
+  display: flex;
+  gap: 12px;
+  align-items: center;
+  padding: 8px 10px;
+  border-radius: 12px;
+  background: var(--surface-2);
+  animation: slideup 0.4s both;
+  animation-delay: calc(var(--i) * 0.07s);
+}
+.erow > div {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+}
+.eno {
+  width: 30px;
+  height: 30px;
+  border-radius: 9px;
+  background: var(--accent);
+  color: var(--accent-ink);
+  display: grid;
+  place-items: center;
+  font-weight: 800;
+  flex: none;
+}
+.sc-sim {
+  gap: 5px;
+  font-family: var(--f-mono);
+  font-weight: 700;
+  font-size: 13px;
+}
+.sc-sim span {
+  width: 20px;
+  height: 24px;
+  border-radius: 6px;
+  display: grid;
+  place-items: center;
+  border: 1.5px solid currentColor;
+  opacity: 0.4;
+  animation: simlit 4s infinite;
+}
+.sc-sim span:nth-of-type(2) {
+  animation-delay: 0.8s;
+}
+.sc-sim span:nth-of-type(3) {
+  animation-delay: 1.6s;
+}
+.sc-sim span:nth-of-type(4) {
+  animation-delay: 2.4s;
+}
+@keyframes simlit {
+  0%,
+  8% {
+    opacity: 0.4;
+    transform: none;
+  }
+  14%,
+  90% {
+    opacity: 1;
+    transform: translateY(-3px);
+  }
+  100% {
+    opacity: 0.4;
+  }
+}
+.clock {
+  width: 22px;
+  height: 22px;
+  border-radius: 50%;
+  border: 2px solid currentColor;
+  position: relative;
+  flex: none;
+  margin-right: 3px;
+}
+.clock::after {
+  content: '';
+  position: absolute;
+  left: 50%;
+  top: 3px;
+  width: 2px;
+  height: 8px;
+  background: currentColor;
+  border-radius: 2px;
+  transform-origin: 50% 100%;
+  animation: hand 4s linear infinite;
+}
+@keyframes hand {
+  to {
+    transform: rotate(360deg);
+  }
+}
+.mode.wide.primary .sc-sim {
+  color: var(--accent-ink);
+}

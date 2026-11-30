@@ -1,0 +1,89 @@
+/* Barra superior */
+.top {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding-block: 2px 14px;
+}
+.brand {
+  font-family: var(--f-display);
+  font-weight: 800;
+  font-size: 21px;
+  letter-spacing: -0.02em;
+  display: flex;
+  align-items: baseline;
+  gap: 2px;
+}
+.brand .gap {
+  display: inline-block;
+  width: 1.6em;
+  border-bottom: 3px solid var(--accent);
+  transform: translateY(-3px);
+}
+.brand {
+  align-items: center;
+  gap: 6px;
+}
+.spark {
+  display: inline-block;
+  width: 9px;
+  height: 9px;
+  background: var(--xp);
+  transform: rotate(45deg);
+  border-radius: 2px;
+  box-shadow: 0 0 8px var(--xp);
+  animation: ember 1.8s ease-in-out infinite;
+}
+@keyframes ember {
+  0%,
+  100% {
+    opacity: 1;
+    transform: rotate(45deg) scale(1);
+  }
+  50% {
+    opacity: 0.55;
+    transform: rotate(45deg) scale(0.75);
+  }
+}
+.iconbtn {
+  width: 40px;
+  height: 40px;
+  border-radius: 12px;
+  border: 1px solid var(--line);
+  background: var(--surface);
+  display: grid;
+  place-items: center;
+}
+.iconbtn:hover {
+  border-color: var(--accent);
+}
+.pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 5px 10px;
+  border-radius: 999px;
+  background: var(--surface-2);
+  font-size: 13px;
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
+.pill.xp {
+  color: var(--xp);
+}
+.pill.sync {
+  font-weight: 400;
+  color: var(--muted);
+  background: transparent;
+  border: 1px solid var(--line);
+}
+.viewtitle {
+  font-family: var(--f-display);
+  font-weight: 800;
+  font-size: 18px;
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}

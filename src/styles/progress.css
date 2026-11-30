@@ -1,0 +1,84 @@
+/* Progreso */
+.famrow {
+  display: grid;
+  grid-template-columns: minmax(0, 9.5em) 1fr auto;
+  gap: 12px;
+  align-items: center;
+}
+.famrow .name {
+  font-weight: 700;
+  font-size: 15px;
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.famrow .bar > i {
+  background: hsl(var(--h) 65% 50%);
+}
+.famrow button {
+  font-size: 13px;
+  font-weight: 700;
+  color: var(--accent);
+}
+.badges {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(150px, 1fr));
+  gap: 10px;
+}
+.badge {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  padding: 12px;
+  border-radius: 14px;
+  border: 1px dashed var(--line);
+  color: var(--muted);
+}
+.badge b {
+  font-family: var(--f-display);
+  font-size: 15px;
+}
+.badge small {
+  font-size: 12px;
+}
+.badge.on {
+  border-style: solid;
+  border-color: var(--xp);
+  color: var(--ink);
+  background: color-mix(in srgb, var(--xp) 10%, var(--surface));
+}
+.badge.on b {
+  color: var(--xp);
+}
+.field {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  font-size: 14px;
+  font-weight: 700;
+}
+.field input {
+  padding: 10px 12px;
+  border-radius: 12px;
+  border: 1.5px solid var(--line);
+  background: var(--surface);
+  font-weight: 400;
+}
+.hard {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+.hard span {
+  font-family: var(--f-mono);
+  font-size: 14px;
+  padding: 4px 10px;
+  border-radius: 8px;
+  background: var(--surface-2);
+}
+.hard span em {
+  font-style: normal;
+  color: var(--bad);
+  font-weight: 700;
+}

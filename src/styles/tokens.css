@@ -1,0 +1,66 @@
+/* Layout: una sola columna (máx. 760px). Inicio = tablero + 5 tarjetas de modo; cada modo es una vista con barra superior y una tarjeta de pregunta. */
+:root {
+  --bg: #f2f4f8;
+  --surface: #ffffff;
+  --surface-2: #e8ecf3;
+  --ink: #131929;
+  --muted: #596379;
+  --line: #d7dde8;
+  --accent: #2546cf;
+  --accent-ink: #ffffff;
+  --accent-soft: #e3e8fb;
+  --good: #1b8455;
+  --bad: #c23e37;
+  --near: #a86a10;
+  --xp: #c9821b;
+  --chip-s: 68%;
+  --chip-l: 91%;
+  --chip-tl: 28%;
+  --fam-l: 40%;
+  --f-display: 'Bricolage Grotesque', 'Segoe UI', system-ui, sans-serif;
+  --f-body: 'Atkinson Hyperlegible', 'Segoe UI', system-ui, sans-serif;
+  --f-mono: 'JetBrains Mono', ui-monospace, 'Cascadia Mono', Consolas, monospace;
+  --r: 16px;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme='light']) {
+    --bg: #0e1220;
+    --surface: #161b2b;
+    --surface-2: #1f2638;
+    --ink: #e7ebf4;
+    --muted: #98a2b8;
+    --line: #2a3247;
+    --accent: #86a0ff;
+    --accent-ink: #0e1220;
+    --accent-soft: #232c4a;
+    --good: #4bc489;
+    --bad: #f2766e;
+    --near: #e6ae4e;
+    --xp: #f0b552;
+    --chip-s: 45%;
+    --chip-l: 22%;
+    --chip-tl: 80%;
+    --fam-l: 68%;
+    color-scheme: dark;
+  }
+}
+:root[data-theme='dark'] {
+  --bg: #0e1220;
+  --surface: #161b2b;
+  --surface-2: #1f2638;
+  --ink: #e7ebf4;
+  --muted: #98a2b8;
+  --line: #2a3247;
+  --accent: #86a0ff;
+  --accent-ink: #0e1220;
+  --accent-soft: #232c4a;
+  --good: #4bc489;
+  --bad: #f2766e;
+  --near: #e6ae4e;
+  --xp: #f0b552;
+  --chip-s: 45%;
+  --chip-l: 22%;
+  --chip-tl: 80%;
+  --fam-l: 68%;
+  color-scheme: dark;
+}

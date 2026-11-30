@@ -1,0 +1,294 @@
+/* ---- Movimiento tipo juego ---- */
+@keyframes rise {
+  from {
+    opacity: 0;
+    transform: translateY(18px) scale(0.98);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+#app.enter > .top,
+#app.enter > .stack > *,
+#app.enter .modes > *,
+#app.enter .dash > * {
+  animation: rise 0.5s cubic-bezier(0.2, 0.8, 0.2, 1) both;
+  animation-delay: calc(var(--i, 0) * 60ms);
+}
+#app.enter .bar > i {
+  animation: grow 1s cubic-bezier(0.2, 0.8, 0.2, 1) both 0.25s;
+}
+.bar > i {
+  transform-origin: left;
+}
+@keyframes grow {
+  from {
+    transform: scaleX(0);
+  }
+}
+@keyframes pop {
+  0% {
+    transform: scale(0.6);
+  }
+  60% {
+    transform: scale(1.2);
+  }
+  100% {
+    transform: scale(1);
+  }
+}
+@keyframes shake {
+  0%,
+  100% {
+    transform: none;
+  }
+  20% {
+    transform: translateX(-7px);
+  }
+  40% {
+    transform: translateX(7px);
+  }
+  60% {
+    transform: translateX(-4px);
+  }
+  80% {
+    transform: translateX(4px);
+  }
+}
+@keyframes bounce {
+  0% {
+    transform: scale(1);
+  }
+  35% {
+    transform: scale(1.07);
+  }
+  60% {
+    transform: scale(0.97);
+  }
+  100% {
+    transform: scale(1);
+  }
+}
+@keyframes slideup {
+  from {
+    opacity: 0;
+    transform: translateY(14px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+.blank.good,
+.blank.near {
+  animation: pop 0.45s cubic-bezier(0.3, 1.5, 0.5, 1);
+}
+.blank.bad {
+  animation: shake 0.45s;
+}
+.opt.good {
+  animation: bounce 0.5s;
+}
+.opt.bad {
+  animation: shake 0.45s;
+}
+.fb {
+  animation: slideup 0.35s cubic-bezier(0.2, 0.8, 0.2, 1) both;
+}
+.fb + .btn {
+  animation: slideup 0.35s 0.08s both;
+}
+.flame {
+  display: inline-block;
+  animation: flicker 1.3s ease-in-out infinite;
+  transform-origin: 50% 90%;
+}
+@keyframes flicker {
+  0%,
+  100% {
+    transform: scale(1) rotate(-4deg);
+  }
+  50% {
+    transform: scale(1.15, 1.28) rotate(4deg);
+  }
+}
+.pill.bump {
+  animation: pop 0.4s cubic-bezier(0.3, 1.5, 0.5, 1);
+}
+.pill.fire {
+  background: var(--xp);
+  color: var(--bg);
+}
+.flipwrap.deal {
+  animation: deal 0.45s cubic-bezier(0.2, 0.9, 0.3, 1.2) both;
+}
+@keyframes deal {
+  from {
+    opacity: 0;
+    transform: translateY(34px) rotate(-5deg) scale(0.94);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+.flipwrap.out-l {
+  animation: outl 0.28s ease-in forwards;
+}
+.flipwrap.out-r {
+  animation: outr 0.28s ease-in forwards;
+}
+.flipwrap.out-u {
+  animation: outu 0.28s ease-in forwards;
+}
+@keyframes outl {
+  to {
+    opacity: 0;
+    transform: translateX(-110%) rotate(-14deg);
+  }
+}
+@keyframes outr {
+  to {
+    opacity: 0;
+    transform: translateX(110%) rotate(14deg);
+  }
+}
+@keyframes outu {
+  to {
+    opacity: 0;
+    transform: translateY(-44px) scale(0.9);
+  }
+}
+.grade {
+  animation: slideup 0.35s 0.15s both;
+}
+.slot.good {
+  animation: pop 0.45s both;
+  animation-delay: calc(var(--i, 0) * 0.13s);
+}
+.slot.bad {
+  animation: shake 0.45s both;
+  animation-delay: calc(var(--i, 0) * 0.13s);
+}
+.exlist li {
+  animation: slideup 0.4s both;
+  animation-delay: calc(var(--i, 0) * 0.08s + 0.3s);
+}
+.flyer {
+  position: fixed;
+  left: 0;
+  top: 0;
+  z-index: 30;
+  pointer-events: none;
+  font-family: var(--f-mono);
+  font-weight: 700;
+  font-size: 16px;
+  color: var(--accent-ink);
+  background: var(--accent);
+  padding: 3px 10px;
+  border-radius: 9px;
+  white-space: nowrap;
+  box-shadow: 0 6px 18px rgb(0 0 0 / 0.18);
+}
+.xpfloat {
+  position: fixed;
+  z-index: 31;
+  pointer-events: none;
+  font-family: var(--f-display);
+  font-weight: 800;
+  color: var(--xp);
+  font-size: 22px;
+  animation: xpup 1s ease-out forwards;
+  white-space: nowrap;
+}
+@keyframes xpup {
+  0% {
+    opacity: 0;
+    transform: translate(-50%, 0) scale(0.6);
+  }
+  20% {
+    opacity: 1;
+    transform: translate(-50%, -16px) scale(1.15);
+  }
+  100% {
+    opacity: 0;
+    transform: translate(-50%, -70px) scale(1);
+  }
+}
+#confetti {
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  z-index: 40;
+  width: 100%;
+  height: 100%;
+}
+.overlay {
+  position: fixed;
+  inset: 0;
+  z-index: 35;
+  display: grid;
+  place-items: center;
+  background: color-mix(in srgb, var(--bg) 72%, transparent);
+  backdrop-filter: blur(4px);
+  -webkit-backdrop-filter: blur(4px);
+  padding: 16px;
+  animation: slideup 0.25s both;
+}
+.lvlup {
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: 24px;
+  padding: 28px 24px;
+  text-align: center;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  align-items: center;
+  max-width: 340px;
+  width: 100%;
+}
+.lvlup .n {
+  font-family: var(--f-display);
+  font-weight: 800;
+  font-size: 88px;
+  line-height: 1;
+  color: var(--xp);
+  animation: lvlpop 0.8s cubic-bezier(0.3, 1.6, 0.5, 1) both 0.1s;
+}
+.lvlup h2 {
+  font-size: 28px;
+}
+@keyframes lvlpop {
+  0% {
+    transform: scale(0) rotate(-25deg);
+  }
+  100% {
+    transform: none;
+  }
+}
+.toast.badge {
+  background: var(--xp);
+  color: var(--bg);
+}
+.xfer {
+  width: 100%;
+  font-family: var(--f-mono);
+  font-size: 12px;
+  padding: 10px 12px;
+  border-radius: 12px;
+  border: 1.5px solid var(--line);
+  background: var(--surface-2);
+  color: var(--ink);
+  resize: vertical;
+  word-break: break-all;
+}
+.steps {
+  margin: 0;
+  padding-left: 1.3em;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  font-size: 15px;
+}

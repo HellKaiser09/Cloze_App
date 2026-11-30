@@ -1,0 +1,24 @@
+/* Orden importante: tokens → base → componentes → secciones → movimiento. */
+@import './tokens.css';
+@import './base.css';
+@import './topbar.css';
+@import './panels.css';
+@import './home.css';
+@import './chips.css';
+@import './segmented.css';
+@import './question.css';
+@import './flashcards.css';
+@import './exam.css';
+@import './lists.css';
+@import './progress.css';
+@import './toast.css';
+@import './families.css';
+@import './scenes.css';
+@import './motion.css';
+@import './open-cloze.css';
+@import './simulator.css';
+@import './guide.css';
+@import './hubs.css';
+@import './clue-map.css';
+@import './combo.css';
+@import './scenes-home.css';

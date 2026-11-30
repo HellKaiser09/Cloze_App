@@ -1,0 +1,41 @@
+/* Listas */
+.list {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+.item {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 14px 16px;
+  border-radius: 14px;
+  border: 1px solid var(--line);
+  background: var(--surface);
+  text-align: left;
+  width: 100%;
+}
+.item:hover {
+  border-color: var(--accent);
+}
+.item .txt {
+  flex: 1;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+.item .txt b {
+  font-family: var(--f-display);
+  font-size: 17px;
+}
+.item .txt span {
+  font-size: 14px;
+  color: var(--muted);
+}
+.score {
+  font-family: var(--f-mono);
+  font-weight: 700;
+  font-size: 14px;
+  font-variant-numeric: tabular-nums;
+}

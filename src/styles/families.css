@@ -1,0 +1,40 @@
+/* ---- Cada familia: su fuente y su color ---- */
+.chip {
+  font-family: var(--ff, var(--f-body));
+  font-weight: var(--fwt, 700);
+}
+.chip.src {
+  font-family: var(--f-body);
+  font-weight: 700;
+}
+.fw {
+  font-family: var(--ff);
+  font-weight: var(--fwt, 700);
+  color: hsl(var(--h) 72% var(--fam-l));
+}
+.fchip[data-f] {
+  font-family: var(--ff);
+  font-weight: var(--fwt, 700);
+}
+.fchip[data-f][aria-pressed='true'] {
+  background: hsl(var(--h) 72% var(--fam-l));
+  border-color: hsl(var(--h) 72% var(--fam-l));
+  color: var(--surface);
+}
+.famrow .name {
+  font-family: var(--ff);
+  font-weight: var(--fwt, 700);
+  color: hsl(var(--h) 72% var(--fam-l));
+}
+.opt.fam {
+  font-family: var(--ff);
+  font-weight: var(--fwt, 700);
+  color: hsl(var(--h) 72% var(--fam-l));
+  font-size: 17px;
+}
+.blank.good,
+.blank.bad,
+.blank.near {
+  font-family: var(--ff, var(--f-mono));
+  font-weight: var(--fwt, 700);
+}

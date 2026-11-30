@@ -1,0 +1,315 @@
+/* ---- Open Cloze y explicaciones ---- */
+.oslot {
+  cursor: text;
+  transition:
+    transform 0.15s,
+    background 0.15s;
+}
+.oslot input {
+  width: 6.2em;
+}
+.oslot:focus-within {
+  border-color: var(--accent);
+  background: var(--accent-soft);
+  transform: translateY(-2px);
+}
+.oslot.kp,
+.typing input.kp {
+  animation: keyp 0.16s;
+}
+@keyframes keyp {
+  50% {
+    transform: translateY(-2px) scale(1.04);
+  }
+}
+.qin {
+  animation: qin 0.45s cubic-bezier(0.2, 0.9, 0.3, 1.1) both;
+}
+@keyframes qin {
+  from {
+    opacity: 0;
+    transform: translateX(44px) rotate(1deg);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+.xlist {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+.xcard {
+  background: var(--surface);
+  border: 1.5px solid var(--line);
+  border-radius: 16px;
+  padding: 16px;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  animation: slideup 0.45s both;
+  animation-delay: calc(var(--i, 0) * 0.08s + 0.15s);
+  min-width: 0;
+}
+.xcard.bad {
+  border-color: color-mix(in srgb, var(--bad) 55%, var(--line));
+}
+.xcard.compact {
+  gap: 8px;
+  padding: 12px 16px;
+}
+.xcard > * {
+  animation: slideup 0.4s both;
+  animation-delay: calc(var(--i, 0) * 0.08s + 0.2s + var(--k, 0) * 0.09s);
+}
+.xcard > :nth-child(2) {
+  --k: 1;
+}
+.xcard > :nth-child(3) {
+  --k: 2;
+}
+.xcard > :nth-child(4) {
+  --k: 3;
+}
+.xcard > :nth-child(5) {
+  --k: 4;
+}
+.xcard > :nth-child(6) {
+  --k: 5;
+}
+.xcard > :nth-child(7) {
+  --k: 6;
+}
+.xcard > :nth-child(8) {
+  --k: 7;
+}
+.xcard > :nth-child(9) {
+  --k: 8;
+}
+.xhead {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+.xn {
+  font-family: var(--f-mono);
+  color: var(--muted);
+  font-weight: 700;
+}
+.xans {
+  font-family: var(--f-mono);
+  font-size: 19px;
+  color: var(--accent);
+}
+.xans.long {
+  font-family: var(--f-body);
+  font-size: 16px;
+  line-height: 1.35;
+}
+.xes {
+  color: var(--muted);
+  font-size: 15px;
+  min-width: 0;
+}
+.xbadge {
+  width: 28px;
+  height: 28px;
+  border-radius: 50%;
+  display: grid;
+  place-items: center;
+  font-weight: 800;
+  color: var(--surface);
+  flex: none;
+  animation: stamp 0.5s cubic-bezier(0.3, 1.6, 0.5, 1) both;
+  animation-delay: calc(var(--i, 0) * 0.08s + 0.35s);
+}
+.xbadge.ok {
+  background: var(--good);
+}
+.xbadge.bad {
+  background: var(--bad);
+}
+@keyframes stamp {
+  0% {
+    transform: scale(2.4) rotate(-25deg);
+    opacity: 0;
+  }
+  100% {
+    transform: none;
+    opacity: 1;
+  }
+}
+.xsent {
+  font-size: 17px;
+  line-height: 1.6;
+  background: var(--surface-2);
+  border-radius: 12px;
+  padding: 10px 12px;
+  overflow-wrap: anywhere;
+}
+.ofill {
+  font-family: var(--f-mono);
+  font-weight: 700;
+  padding: 0 4px;
+  border-radius: 5px;
+}
+.ofill.ok {
+  color: var(--good);
+  background: color-mix(in srgb, var(--good) 15%, transparent);
+}
+.ofill.fix {
+  color: var(--accent);
+  background: var(--accent-soft);
+}
+mark.clue {
+  color: inherit;
+  font-weight: 700;
+  padding: 0 1px;
+  background: linear-gradient(transparent 52%, color-mix(in srgb, var(--xp) 60%, transparent) 52%) no-repeat 0
+    0/0% 100%;
+  animation: sweep 0.7s 0.55s cubic-bezier(0.3, 0.8, 0.3, 1) forwards;
+}
+@keyframes sweep {
+  to {
+    background-size: 100% 100%;
+  }
+}
+.xwhy {
+  font-size: 15px;
+  border-left: 3px solid var(--bad);
+  padding-left: 10px;
+}
+.xwhy b {
+  color: var(--bad);
+}
+.xp {
+  font-size: 15px;
+}
+.xt {
+  display: block;
+  margin-bottom: 3px;
+  font-size: 11px;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  font-weight: 700;
+  color: var(--muted);
+}
+.xdif {
+  margin: 4px 0 0;
+  padding: 0;
+  list-style: none;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+.xdif li {
+  display: flex;
+  gap: 4px 10px;
+  flex-wrap: wrap;
+  background: var(--surface-2);
+  border-radius: 8px;
+  padding: 6px 10px;
+  font-size: 14px;
+}
+.xdif li b {
+  margin-left: auto;
+  font-family: var(--f-mono);
+  font-size: 13px;
+}
+.xmemo {
+  background: color-mix(in srgb, var(--xp) 14%, var(--surface));
+  border-radius: 10px;
+  padding: 8px 12px;
+}
+.xcard > .xrule {
+  display: block;
+  font-size: 16px;
+  background: var(--accent-soft);
+  border-radius: 12px;
+  padding: 10px 12px;
+  border: 1.5px solid color-mix(in srgb, var(--accent) 40%, transparent);
+  animation-name: rulein;
+  animation-duration: 0.7s;
+}
+@keyframes rulein {
+  0% {
+    opacity: 0;
+    transform: scale(0.92);
+  }
+  60% {
+    opacity: 1;
+    transform: scale(1.03);
+    box-shadow: 0 0 0 6px color-mix(in srgb, var(--accent) 20%, transparent);
+  }
+  100% {
+    opacity: 1;
+    transform: none;
+    box-shadow: 0 0 0 0 transparent;
+  }
+}
+.xex {
+  font-size: 14px;
+  color: var(--muted);
+}
+.hintp {
+  background: color-mix(in srgb, var(--xp) 13%, var(--surface));
+  border-radius: 12px;
+  padding: 10px 12px;
+  animation: slideup 0.35s both;
+}
+.ohint {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+.score-panel {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+}
+.ringwrap {
+  position: relative;
+  width: 92px;
+  height: 92px;
+  flex: none;
+}
+.ring {
+  width: 92px;
+  height: 92px;
+  transform: rotate(-90deg);
+}
+.ring circle {
+  fill: none;
+  stroke-width: 8;
+  stroke-linecap: round;
+}
+.rbg {
+  stroke: var(--surface-2);
+}
+.rfg {
+  stroke-dasharray: 213.6;
+  stroke-dashoffset: var(--off);
+  animation: ringfill 1.2s cubic-bezier(0.2, 0.8, 0.2, 1) both 0.2s;
+}
+@keyframes ringfill {
+  from {
+    stroke-dashoffset: 213.6;
+  }
+}
+.ringnum {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  place-items: center;
+  font-family: var(--f-display);
+  font-weight: 800;
+  font-size: 22px;
+  font-variant-numeric: tabular-nums;
+}
+.xclose {
+  margin-left: 2px;
+  font-weight: 800;
+  padding: 0 4px;
+}
