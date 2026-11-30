@@ -3,7 +3,7 @@
  */
 import { ACT, VIEWS } from '../../core/registry.js';
 import { V, app } from '../../core/router.js';
-import { ttsOK } from '../../core/speech.js';
+import { audioOK } from '../../core/speech.js';
 import { dueList } from '../../core/srs.js';
 import { S } from '../../core/storage.js';
 import { DLG } from '../../data/bank-dlg.js';
@@ -115,7 +115,7 @@ export function viewHub(sec) {
     ${timer}
     ${sec !== 'cloze' ? `<h3 class="hubh">Fichas para estudiar</h3><p class="note" style="margin-top:-8px">Cada ficha: la pista, la regla corta, cómo se dice en español y los errores típicos. Al final practicas solo ese tema.</p><section class="modes fichas">${fichaTiles(sec)}</section>` : METODO3}
     ${conectores}
-    ${sec === 'lis' && !ttsOK() ? `<p class="note" style="color:var(--bad)">Este dispositivo no tiene una voz en inglés instalada: el listening mostrará el texto. En Android, instala «Google Text-to-Speech» con inglés; en iPhone ya viene incluida.</p>` : ''}
+    ${sec === 'lis' && !audioOK() ? `<p class="note" style="color:var(--bad)">Este dispositivo no tiene una voz en inglés instalada: el listening mostrará el texto. En Android, instala «Google Text-to-Speech» con inglés; en iPhone ya viene incluida.</p>` : ''}
   </div>`;
 }
 Object.assign(ACT, {

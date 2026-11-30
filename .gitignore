@@ -4,3 +4,7 @@ dist-artifact/
 dev-dist/
 .DS_Store
 *.log
+
+# Modelo de voz (se descarga solo) y lista temporal
+scripts/.modelo/
+scripts/clips.json

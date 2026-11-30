@@ -5,7 +5,7 @@ import { todayKey } from '../../core/dates.js';
 import { award, bulkAward } from '../../core/progress.js';
 import { ACT, VIEWS } from '../../core/registry.js';
 import { V, app, route } from '../../core/router.js';
-import { speak, speechStop, ttsOK } from '../../core/speech.js';
+import { audioOK, canPlay, speak, speechStop } from '../../core/speech.js';
 import { S, save } from '../../core/storage.js';
 import { DLG } from '../../data/bank-dlg.js';
 import { GV } from '../../data/bank-gv.js';
@@ -307,7 +307,7 @@ export function viewSim() {
     app.innerHTML = `${topBar('Simulacro')}<div class="stack">
       <div class="panel sec-intro qin"><div class="label">Sección ${M.si + 1} de ${M.secs.length}</div><div class="secnum">${M.si + 1}</div><h2>${S0.n}</h2>
       <p class="muted">${n} ${S0.desc}</p><div class="xp hintp">${S0.tip}</div>
-      ${sec.key === 'lis' && !ttsOK() ? `<p class="note" style="color:var(--bad)">Tu dispositivo no tiene una voz en inglés instalada: en el listening verás el texto en lugar del audio.</p>` : ''}
+      ${sec.key === 'lis' && !audioOK() ? `<p class="note" style="color:var(--bad)">Tu dispositivo no tiene una voz en inglés instalada: en el listening verás el texto en lugar del audio.</p>` : ''}
       <button class="btn" data-act="mxStart">Empezar sección</button></div>
       <div class="secsteps">${M.secs.map((s, i) => `<span class="${i < M.si ? 'done' : i === M.si ? 'now' : ''}">${SEC[s.key].n}</span>`).join('')}</div></div>`;
     return;
@@ -338,7 +338,7 @@ export function viewSim() {
       ${fbk ? `<div class="xlist">${gvCard(it, a, M.qi)}</div>` : ''}`;
   } else if (it.k === 'dlg') {
     const d = DLG[it.i];
-    body = `<div class="panel q${M.fresh ? ' qin' : ''}">${dlgHtml(d, fbk)}<div class="row">${ttsOK() ? `<button class="btn line small" data-act="mxSay">▶ Escuchar</button>` : ''}</div><div class="label" style="font-size:14px">${esc(d[1])}</div>
+    body = `<div class="panel q${M.fresh ? ' qin' : ''}">${dlgHtml(d, fbk)}<div class="row">${canPlay(d[0]) ? `<button class="btn line small" data-act="mxSay">▶ Escuchar</button>` : ''}</div><div class="label" style="font-size:14px">${esc(d[1])}</div>
       <div class="opts one">${it.perm
         .map((o, k) => {
           let c = '';
@@ -354,7 +354,7 @@ export function viewSim() {
     const L = LIS[it.i],
       left = 2 - (M.plays[key] || 0),
       cur = fbk ? a : M.cur;
-    const player = ttsOK()
+    const player = canPlay(L[2])
       ? `<div class="player${M.playing ? ' playing' : ''}"><button class="playbtn" data-act="mxPlay" ${left <= 0 || M.playing || fbk ? 'disabled' : ''} aria-label="Reproducir audio">${M.playing ? '' : '▶'}</button><div class="eq" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div><div class="pinfo"><b>${M.playing ? 'Escuchando…' : left > 0 ? 'Toca para escuchar' : 'Ya no quedan escuchas'}</b><span class="note">${fbk ? '' : `Puedes escucharlo ${left} ${left === 1 ? 'vez' : 'veces'} más`}</span></div></div>
       <div class="row"><span class="note">Velocidad</span><div class="seg"><button data-act="pref" data-k="ttsRate" data-v="0.95" aria-pressed="${(S.prefs.ttsRate || '0.95') === '0.95'}">Normal</button><button data-act="pref" data-k="ttsRate" data-v="0.8" aria-pressed="${S.prefs.ttsRate === '0.8'}">Lenta</button></div></div>`
       : `<p class="note" style="color:var(--bad)">Tu dispositivo no tiene una voz en inglés instalada, así que aquí lees el texto.</p><div class="chat">${L[2].map(([s, t]) => `<div class="bub ${s === 'B' ? 'b' : 'a'}">${esc(t)}</div>`).join('')}</div>`;
@@ -420,7 +420,7 @@ function simMenu() {
         : ''
     }
     <p class="note">Para practicar una sola sección o estudiar sus fichas, entra a la sección desde el inicio.</p>
-    ${ttsOK() ? '' : `<p class="note" style="color:var(--bad)">Este dispositivo no tiene una voz en inglés instalada: el listening mostrará el texto. En Android, instala «Google Text-to-Speech» con inglés; en iPhone ya viene incluida.</p>`}
+    ${audioOK() ? '' : `<p class="note" style="color:var(--bad)">Este dispositivo no tiene una voz en inglés instalada: el listening mostrará el texto. En Android, instala «Google Text-to-Speech» con inglés; en iPhone ya viene incluida.</p>`}
   </div>`;
 }
 function simResults() {

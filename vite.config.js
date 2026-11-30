@@ -32,8 +32,8 @@ export default defineConfig({
         ],
       },
       workbox: {
-        // Todo (código, estilos y fuentes) queda guardado para usarse sin internet.
-        globPatterns: ['**/*.{js,css,html,png,woff2,webmanifest}'],
+        // Todo (código, estilos, fuentes y audios) queda guardado para usarse sin internet.
+        globPatterns: ['**/*.{js,css,html,png,woff2,webmanifest,mp3,json}'],
         navigateFallback: 'index.html',
         cleanupOutdatedCaches: true,
       },

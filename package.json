@@ -9,6 +9,7 @@
     "build": "vite build",
     "build:artifact": "vite build --config vite.artifact.config.js",
     "preview": "vite preview",
+    "voces": "node scripts/voces-lista.mjs && python scripts/voces.py",
     "test": "vitest run",
     "test:watch": "vitest",
     "lint": "eslint .",

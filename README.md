@@ -12,9 +12,23 @@ Funciona en el navegador y se puede **instalar en el celular**. Después de abri
 | Abrirla en mi compu y editarla  | `npm run dev` → abre el enlace que sale               |
 | Revisar que todo esté bien      | `npm run check` (lint + pruebas + build)              |
 | Dar formato al código           | `npm run format`                                      |
+| Grabar audios nuevos            | `npm run voces`                                       |
 | Versión de un solo archivo      | `npm run build:artifact` → `dist-artifact/index.html` |
 
 Necesitas [Node.js](https://nodejs.org) 20 o más nuevo.
+
+## Voces británicas (listening y diálogos)
+
+Los audios están grabados con voces británicas neuronales (Kokoro). Viven en `public/audio/`. En cada diálogo, A y B tienen voces distintas (hombre y mujer), y los audios funcionan sin internet porque se guardan con la app. Si a una línea le falta su audio, la app usa la voz del dispositivo.
+
+Si agregas o cambias líneas de listening o de diálogos, vuelve a generar los audios (solo se graban los que faltan):
+
+```
+pip install -r scripts/requirements-voces.txt
+npm run voces
+```
+
+La primera vez se descarga el modelo de voz (~350 MB) en `scripts/.modelo/`. Esa carpeta no se sube a git. Para cambiar las voces, edita `VOICE_PAIRS` en `src/lib/voices.js`.
 
 ## Publicar en GitHub Pages
 
